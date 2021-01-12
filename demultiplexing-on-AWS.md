@@ -1,0 +1,14 @@
+1. use ec2 instance with at least 1Gb of RAM and 16Gb of hard drive space
+`sudo yum update`
+2. mount efs  
+`sudo mount -t nfs4 -o nfsvers=4.1,rsize=1048576,wsize=1048576,hard,timeo=600,retrans=2,noresvport fs-57e8702f.efs.us-east-2.amazonaws.com:/ /mnt/efs`
+3. install and start docker  
+`sudo yum install -y docker`  
+`sudo service docker start`  
+4. pull docker container with cellranger and bcl2fastq  
+`sudo docker pull gcfntnu/cellranger:4.0.0`
+5. launch demultiplexing  
+`sudo docker run -t -i -v /mnt/efs:/mnt gcfntnu/cellranger:4.0.0 bash`
+`cellranger mkfastq --id=out --run=/mnt/CIENI --samplesheet=samplesheet.csv`
+
+output FASTQs will be in /mnt/CIENI/fastqs/outs/fastq_path/_flowCell_/_sampleID_

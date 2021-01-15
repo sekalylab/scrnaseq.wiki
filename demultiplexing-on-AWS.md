@@ -14,4 +14,7 @@
 output FASTQs will be in /mnt/CIENI/fastqs/outs/fastq_path/_flowCell_/_sampleID_
 
 6. (optional) generate index for reference genome
-`cellranger mkref --genome=GRCh38 --fasta=/mnt/genome/GRCh38/Sequence/genome.fa --genes=/mnt/genome/GRCh38/Annotation/genes.gtf --nthreads=8 `
+`cellranger mkref --genome=GRCh38 --fasta=/mnt/genome/GRCh38/Sequence/genome.fa --genes=/mnt/genome/GRCh38/Annotation/genes.gtf --nthreads=8
+
+7. run counts
+`cellranger count --id 002_JDPM_LN --transcriptome=/mnt/genome/GRCh38/cellranger/GRCh38 --feature-ref=Feature_Barcoding_Library_sep20.csv --libraries=library.csv` `

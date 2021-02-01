@@ -19,7 +19,7 @@ sudo service docker start
 ```
 sudo docker pull gcfntnu/cellranger:4.0.0
 ```
-5. launch demultiplexing 
+5. launch demultiplexing  
 copy bcl file on /mnt/efs, RTAComplete.txt, RunInfo.xml, RunParameters.xml  
 fill samplesheet.csv  
 ```

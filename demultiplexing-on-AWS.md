@@ -19,7 +19,9 @@ sudo service docker start
 ```
 sudo docker pull gcfntnu/cellranger:4.0.0
 ```
-5. launch demultiplexing  
+5. launch demultiplexing 
+copy bcl file on /mnt/efs, RTAComplete.txt, RunInfo.xml, RunParameters.xml  
+fill samplesheet.csv  
 ```
 sudo docker run -t -i -v /mnt/efs:/mnt gcfntnu/cellranger:4.0.0 bash  
 cellranger mkfastq --id=out --run=/mnt/CIENI --samplesheet=samplesheet.csv
